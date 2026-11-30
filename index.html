@@ -1,0 +1,230 @@
+<div id="guapota-page" class="guapota-page">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap');
+
+    #guapota-page {
+      --pink-cream: #fff3f8;
+      --pink-soft: #ffd9e9;
+      --pink: #f58bb5;
+      --pink-deep: #d65388;
+      --wine: #923f6b;
+      --ink: #713858;
+      position: relative;
+      min-height: 560px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      padding: 38px 20px;
+      color: var(--ink);
+      font-family: 'Quicksand', sans-serif;
+      background:
+        radial-gradient(circle at 10% 12%, rgba(255,255,255,.9) 0 3px, transparent 4px),
+        radial-gradient(circle at 88% 20%, rgba(255,255,255,.75) 0 4px, transparent 5px),
+        linear-gradient(135deg, #fff7fb 0%, var(--pink-cream) 44%, #ffe4ef 100%);
+      isolation: isolate;
+    }
+
+    #guapota-page::before,
+    #guapota-page::after {
+      content: '✿';
+      position: absolute;
+      z-index: -1;
+      color: rgba(213, 83, 136, .16);
+      font-size: 128px;
+      line-height: 1;
+      transform: rotate(-18deg);
+    }
+
+    #guapota-page::before { top: 20px; left: -14px; }
+    #guapota-page::after { right: -16px; bottom: 16px; transform: rotate(18deg); }
+
+    #guapota-page .love-card {
+      width: min(100%, 530px);
+      padding: clamp(26px, 6vw, 48px) clamp(20px, 6vw, 58px);
+      text-align: center;
+      border: 2px solid rgba(245, 139, 181, .42);
+      border-radius: 34px;
+      background: rgba(255, 255, 255, .7);
+      box-shadow: 0 24px 60px rgba(190, 74, 126, .18), inset 0 0 0 8px rgba(255,255,255,.35);
+      backdrop-filter: blur(8px);
+    }
+
+    #guapota-page .eyebrow {
+      margin: 0 0 6px;
+      color: var(--pink-deep);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    #guapota-page h1 {
+      margin: 0 0 20px;
+      color: var(--wine);
+      font-family: 'Baloo 2', cursive;
+      font-size: clamp(34px, 9vw, 56px);
+      font-weight: 700;
+      line-height: .98;
+      text-shadow: 2px 3px 0 #ffc4dc, 0 7px 18px rgba(201, 69, 124, .14);
+    }
+
+    #guapota-page .button-wrap { position: relative; display: inline-block; }
+
+    #guapota-page .reveal-button {
+      min-height: 52px;
+      padding: 13px 25px;
+      border: 0;
+      border-radius: 999px;
+      color: #fff8fc;
+      background: linear-gradient(135deg, #f6a1c4, var(--pink-deep));
+      box-shadow: 0 10px 0 #bb4c7d, 0 16px 24px rgba(190, 74, 126, .22);
+      cursor: pointer;
+      font-family: 'Baloo 2', cursive;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: .03em;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    #guapota-page .reveal-button:hover { transform: translateY(-3px) rotate(-1deg); box-shadow: 0 13px 0 #bb4c7d, 0 20px 28px rgba(190, 74, 126, .24); }
+    #guapota-page .reveal-button:active { transform: translateY(5px); box-shadow: 0 5px 0 #bb4c7d, 0 10px 18px rgba(190, 74, 126, .18); }
+    #guapota-page .reveal-button:focus-visible { outline: 3px solid #8f3c68; outline-offset: 5px; }
+
+    #guapota-page .surprise { display: grid; gap: 18px; margin-top: 34px; animation: appear .65s ease both; }
+    #guapota-page .surprise[hidden] { display: none; }
+
+    #guapota-page .message {
+      margin: 0;
+      color: var(--wine);
+      font-size: clamp(18px, 3.6vw, 22px);
+      font-weight: 700;
+      line-height: 1.45;
+      text-shadow: 1px 2px 0 rgba(255, 196, 220, .75);
+    }
+
+    #guapota-page .photo-frame {
+      position: relative;
+      margin: 0 auto;
+      width: min(100%, 330px);
+      padding: 9px 9px 15px;
+      border: 1px solid rgba(213, 83, 136, .2);
+      border-radius: 20px;
+      background: #fff9fc;
+      box-shadow: 0 12px 24px rgba(190, 74, 126, .18);
+      transform: rotate(-2deg);
+    }
+
+    #guapota-page .photo-frame::before,
+    #guapota-page .photo-frame::after {
+      content: '♥';
+      position: absolute;
+      color: var(--pink-deep);
+      font-size: 25px;
+      text-shadow: 1px 2px 0 #ffc4dc;
+    }
+
+    #guapota-page .photo-frame::before { top: -17px; left: 18px; transform: rotate(-12deg); }
+    #guapota-page .photo-frame::after { right: 17px; bottom: -17px; transform: rotate(15deg); }
+
+    #guapota-page .photo-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: auto;
+      object-fit: contain;
+      border-radius: 13px;
+    }
+
+    #guapota-page .final-note {
+      margin: 0;
+      color: var(--pink-deep);
+      font-family: 'Baloo 2', cursive;
+      font-size: clamp(23px, 5vw, 31px);
+      font-weight: 700;
+      line-height: 1.15;
+      text-shadow: 2px 2px 0 #ffd1e3, 0 5px 12px rgba(201, 69, 124, .13);
+    }
+
+    #guapota-page .tiny-hearts { margin-top: 22px; color: var(--pink); font-size: 19px; letter-spacing: .2em; }
+
+    #guapota-page .floating-heart {
+      position: absolute;
+      z-index: 2;
+      pointer-events: none;
+      color: var(--pink-deep);
+      animation: float-up 1.2s ease-out forwards;
+    }
+
+    @keyframes appear { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes float-up { from { opacity: 0; transform: translate(-50%, 0) scale(.65) rotate(-10deg); } 20% { opacity: 1; } to { opacity: 0; transform: translate(calc(-50% + var(--drift)), -130px) scale(1.3) rotate(18deg); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      #guapota-page *, #guapota-page *::before, #guapota-page *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+
+    @media (max-width: 480px) {
+      #guapota-page {
+        min-height: 100svh;
+        padding: 22px 13px;
+      }
+
+      #guapota-page .love-card {
+        padding: 28px 17px 24px;
+        border-radius: 27px;
+      }
+
+      #guapota-page .reveal-button {
+        width: min(100%, 310px);
+        min-height: 54px;
+        padding-inline: 16px;
+        font-size: 20px;
+      }
+
+      #guapota-page .photo-frame {
+        width: min(100%, 300px);
+      }
+    }
+  </style>
+
+  <main class="love-card">
+    <p class="eyebrow">Para mi persona favorita</p>
+    <h1>Un mensajito para vos ♡</h1>
+    <div class="button-wrap">
+      <button class="reveal-button" type="button" aria-expanded="false" aria-controls="surprise-message">QUE GUAPOTA SOS</button>
+    </div>
+    <section id="surprise-message" class="surprise" aria-live="polite" hidden>
+      <p class="message">Tuviste un dia pesado bb, pero ahora que ya esta por terminar quiero mimarte y decirte...</p>
+      <figure class="photo-frame">
+        <img src="foto.jfif" alt="Un recuerdo especial de nosotros" />
+      </figure>
+      <p class="final-note">Te amo mi vida&lt;3, te mereces mucho mucho mimos</p>
+    </section>
+    <div class="tiny-hearts" aria-hidden="true">♡ ✿ ♡ ✿ ♡</div>
+  </main>
+
+  <script>
+    (() => {
+      const root = document.getElementById('guapota-page');
+      const button = root.querySelector('.reveal-button');
+      const surprise = root.querySelector('#surprise-message');
+      button.addEventListener('click', () => {
+        const isOpen = !surprise.hidden;
+        surprise.hidden = isOpen;
+        button.setAttribute('aria-expanded', String(!isOpen));
+        if (!isOpen) {
+          surprise.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          for (let i = 0; i < 9; i += 1) {
+            const heart = document.createElement('span');
+            heart.className = 'floating-heart';
+            heart.textContent = i % 3 === 0 ? '✿' : '♥';
+            heart.style.left = `${45 + Math.random() * 10}%`;
+            heart.style.top = '43%';
+            heart.style.setProperty('--drift', `${(Math.random() - .5) * 110}px`);
+            root.appendChild(heart);
+            setTimeout(() => heart.remove(), 1250);
+          }
+        }
+      });
+    })();
+  </script>
+</div>
